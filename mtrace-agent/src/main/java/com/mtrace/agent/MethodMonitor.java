@@ -3,8 +3,14 @@ package com.mtrace.agent;
 
 import net.bytebuddy.asm.Advice;
 
-public class MethodMonitor {
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.LongAdder;
 
+import java.util.concurrent.ConcurrentHashMap;
+
+public class MethodMonitor {
+private static final ConcurrentHashMap<String,LongAdder>
+    invocationCounts=new ConcurrentHashMap<>();
     @Advice.OnMethodEnter
     public static long onEnter() {
         return System.nanoTime();
@@ -20,13 +26,18 @@ public class MethodMonitor {
 
         long executionTime =
                 (endTime - startTime) / 1_000_000;
+        long count=invocationCounts
+                .computeIfAbsent(methodName,key->new LongAdder())
+                        .sum();
 
         System.out.println("[MTRACE] Method: " + methodName);
 
         System.out.println(
                 "[MTRACE] Execution Time: "
                         + executionTime + " ms");
-
+        System.out.println(
+                "[MTRACE] Invocation Time: "
+                        + count);
         if (executionTime > 1000) {
             System.out.println(
                     "[MTRACE] WARNING: SLOW METHOD DETECTED!");
