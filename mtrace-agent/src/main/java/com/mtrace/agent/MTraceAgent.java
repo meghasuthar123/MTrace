@@ -29,6 +29,9 @@ public class MTraceAgent {
                                 .or(nameStartsWith("jdk."))
                                 .or(nameStartsWith("sun."))
                                 .or(nameStartsWith("com.sun."))
+                                .or(nameStartsWith("com.intellij."))
+                                .or(nameStartsWith("org.jetbrains."))
+                                .or(nameStartsWith("net.bytebuddy"))
                                 .or(nameStartsWith("com.mtrace.agent."))
                 )
 

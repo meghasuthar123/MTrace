@@ -51,3 +51,26 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+
+# Java / Maven
+**/target/
+
+# React
+**/node_modules/
+**/dist/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Uploaded applications and local storage
+storage/
+**/storage/uploads/
+
+# Logs
+*.log

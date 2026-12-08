@@ -1,0 +1,50 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0f172a;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.card {
+    background: #1e293b !important;
+    border: 1px solid #334155;
+    border-radius: 16px;
+    color: white;
+}
+
+.form-control {
+    background: #0f172a;
+    color: white;
+    border: 1px solid #475569;
+}
+
+.form-control:focus {
+    background: #0f172a;
+    color: white;
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 0.2rem rgba(139, 92, 246, 0.2);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.form-label {
+    color: #cbd5e1;
+}
+
+.btn-primary {
+    background: #7c3aed;
+    border-color: #7c3aed;
+}
+
+.btn-primary:hover {
+    background: #6d28d9;
+    border-color: #6d28d9;
+}
